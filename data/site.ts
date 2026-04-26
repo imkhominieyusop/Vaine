@@ -99,7 +99,7 @@ export const siteConfig = {
   emailNote: "Email: vaineaesthetics63@gmail.com",
   instagram: "@vaineph",
   instagramHref: "https://www.instagram.com/vaineph/",
-  payments: "GCash, Visa, Bank Transfer",
+  payments: "Cash, Credit Card, Debit Card, GCash, Maya, Bank Transfer",
   mapLabel: "Open the map for directions to Aline Hotel, Ground Floor, San Jose District, Pagadian City.",
   mapHref:
     "https://www.google.com/maps/search/?api=1&query=Aline+Hotel,+Ground+Floor,+San+Jose+District,+Pagadian+City",

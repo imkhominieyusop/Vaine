@@ -53,7 +53,7 @@ export const leadStatuses = [
 
 export type LeadStatus = (typeof leadStatuses)[number];
 
-export const paymentMethods = ["GCash", "Visa", "Bank Transfer"] as const;
+export const paymentMethods = ["Cash", "Credit Card", "Debit Card", "GCash", "Maya", "Bank Transfer"] as const;
 
 export type PaymentMethod = (typeof paymentMethods)[number];
 

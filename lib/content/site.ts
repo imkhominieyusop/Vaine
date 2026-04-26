@@ -17,7 +17,7 @@ export const siteConfig = {
     "https://www.google.com/maps/search/?api=1&query=Aline+Hotel,+Ground+Floor,+San+Jose+District,+Pagadian+City",
   bookingLabel: "Book an Appointment",
   managementLabel: "Vaine Management System",
-  paymentMethods: ["GCash", "Visa", "Bank Transfer"],
+  paymentMethods: ["Cash", "Credit Card", "Debit Card", "GCash", "Maya", "Bank Transfer"],
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 } as const;
 
@@ -88,13 +88,13 @@ export const homepageTreatmentCategorySlugs = [
 ] as const;
 
 export const businessHours: BusinessHours[] = [
-  { day: "Monday", hours: "9:00 AM - 7:00 PM" },
-  { day: "Tuesday", hours: "9:00 AM - 7:00 PM" },
-  { day: "Wednesday", hours: "9:00 AM - 7:00 PM" },
-  { day: "Thursday", hours: "9:00 AM - 7:00 PM" },
-  { day: "Friday", hours: "9:00 AM - 7:00 PM" },
-  { day: "Saturday", hours: "9:00 AM - 7:00 PM" },
-  { day: "Sunday", hours: "By appointment" }
+  { day: "Monday", hours: "8:00 AM - 7:00 PM" },
+  { day: "Tuesday", hours: "8:00 AM - 7:00 PM" },
+  { day: "Wednesday", hours: "8:00 AM - 7:00 PM" },
+  { day: "Thursday", hours: "8:00 AM - 7:00 PM" },
+  { day: "Friday", hours: "8:00 AM - 7:00 PM" },
+  { day: "Saturday", hours: "8:00 AM - 7:00 PM" },
+  { day: "Sunday", hours: "8:00 AM - 7:00 PM" }
 ];
 
 export const testimonials: TestimonialPlaceholder[] = [
@@ -165,7 +165,7 @@ export const bookingHighlights = [
 export const contactHighlights = [
   "Phone, email, Instagram, and clinic location stay visible across the site so clients can always reach the team quickly.",
   "Inquiries can be captured directly into the management workflow for follow-up and booking assistance.",
-  "Current payment methods supported: GCash, Visa, and Bank Transfer."
+  "Current payment methods supported: Cash, Credit Card, Debit Card, GCash, Maya, and Bank Transfer."
 ];
 
 export const consultationHighlights = [

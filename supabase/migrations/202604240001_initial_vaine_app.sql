@@ -15,7 +15,7 @@ begin
   end if;
 
   if not exists (select 1 from pg_type where typname = 'payment_method') then
-    create type public.payment_method as enum ('GCash', 'Visa', 'Bank Transfer');
+    create type public.payment_method as enum ('Cash', 'Credit Card', 'Debit Card', 'GCash', 'Maya', 'Bank Transfer');
   end if;
 
   if not exists (select 1 from pg_type where typname = 'treatment_image_type') then

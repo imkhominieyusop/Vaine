@@ -167,7 +167,7 @@ export const demoAppointments: DemoAppointment[] = [
     durationMinutes: 110,
     status: "Confirmed",
     notes: "",
-    paymentMethod: "Visa"
+    paymentMethod: "Credit Card"
   }
 ];
 
@@ -392,7 +392,7 @@ export const demoPosSales: PosSaleRecord[] = [
     saleNumber: "POS-20260423-002",
     clientName: "Walk-in Guest",
     cashierName: "Demo Admin",
-    paymentMethod: "Visa",
+    paymentMethod: "Credit Card",
     status: "completed",
     subtotal: 640,
     discountAmount: 20,
