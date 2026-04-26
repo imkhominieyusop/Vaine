@@ -656,30 +656,72 @@ export async function createBooking(payload: BookingPayload) {
           selectedService?.categoryName ?? "Clinic Service",
           selectedPackage?.packageType ? `Package ${selectedPackage.packageType}` : "Single Session"
         ]);
-        await createGhlAppointment({
-          contactId,
-          clientName: payload.fullName,
-          serviceName: selectedService?.name ?? serviceRow?.name ?? "Appointment",
-          appointmentDate: payload.appointmentDate,
-          appointmentTime: payload.appointmentTime,
-          durationMinutes: getDurationByServiceSlug(payload.serviceSlug),
-          notes: payload.notes
-        });
-        await createGhlOpportunity({
-          contactId,
-          name: `${payload.fullName} - ${selectedService?.name ?? "Appointment"}`,
-          monetaryValue:
-            selectedPackage?.packagePrice ??
-            selectedService?.promoPrice ??
-            selectedService?.price ??
-            selectedService?.minPrice ??
-            0,
-          source: "Website Booking"
+
+        const ghlErrors: string[] = [];
+
+        try {
+          await createGhlAppointment({
+            contactId,
+            clientName: payload.fullName,
+            serviceName: selectedService?.name ?? serviceRow?.name ?? "Appointment",
+            appointmentDate: payload.appointmentDate,
+            appointmentTime: payload.appointmentTime,
+            durationMinutes: getDurationByServiceSlug(payload.serviceSlug),
+            notes: payload.notes
+          });
+        } catch (error) {
+          ghlErrors.push(error instanceof Error ? error.message : "GHL appointment sync failed.");
+        }
+
+        try {
+          await createGhlOpportunity({
+            contactId,
+            name: `${payload.fullName} - ${selectedService?.name ?? "Appointment"}`,
+            monetaryValue:
+              selectedPackage?.packagePrice ??
+              selectedService?.promoPrice ??
+              selectedService?.price ??
+              selectedService?.minPrice ??
+              0,
+            source: "Website Booking"
+          });
+        } catch (error) {
+          ghlErrors.push(error instanceof Error ? error.message : "GHL opportunity sync failed.");
+        }
+
+        await supabase.from("activity_logs").insert({
+          entity_type: "appointment",
+          entity_id: appointmentInsert?.id,
+          action: ghlErrors.length ? "ghl_sync_failed" : "ghl_sync_completed",
+          details: {
+            source: "Website Booking",
+            contactId,
+            errors: ghlErrors
+          }
         });
       }
     } catch (error) {
+      await supabase.from("activity_logs").insert({
+        entity_type: "appointment",
+        entity_id: appointmentInsert?.id,
+        action: "ghl_sync_failed",
+        details: {
+          source: "Website Booking",
+          error: error instanceof Error ? error.message : "Unknown GHL sync error"
+        }
+      });
       console.error("GoHighLevel booking sync failed.", error);
     }
+  } else {
+    await supabase.from("activity_logs").insert({
+      entity_type: "appointment",
+      entity_id: appointmentInsert?.id,
+      action: "ghl_sync_skipped",
+      details: {
+        source: "Website Booking",
+        reason: "GoHighLevel credentials are not configured."
+      }
+    });
   }
 
   return {
