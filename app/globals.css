@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f8f8f8;
+  --foreground: #6e544a;
+  --card: rgba(255, 255, 255, 0.9);
+  --border: rgba(144, 131, 127, 0.18);
+  --primary: #593926;
+  --primary-foreground: #f8f8f8;
+  --secondary: #f1ecea;
+  --secondary-foreground: #6e544a;
+  --accent: #d7b192;
+  --accent-foreground: #593926;
+  --muted: #f2efed;
+  --muted-foreground: #90837f;
+  --ring: rgba(89, 57, 38, 0.18);
+  --font-heading: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-body: "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(215, 177, 146, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(195, 182, 178, 0.18), transparent 26%),
+    linear-gradient(180deg, #fbfbfb 0%, #f5f1ef 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(132, 95, 72, 0.16);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply container py-14 md:py-16;
+  }
+
+  .section-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.32em] text-muted-foreground;
+  }
+
+  .luxury-panel {
+    @apply rounded-[32px] border border-white/70 bg-white/80 shadow-soft backdrop-blur-xl;
+  }
+
+  .page-title {
+    @apply font-heading text-3xl leading-tight text-foreground md:text-4xl xl:text-5xl;
+  }
+
+  .section-title {
+    @apply font-heading text-2xl leading-tight text-foreground md:text-3xl;
+  }
+
+  .page-copy {
+    @apply text-sm leading-7 text-muted-foreground md:text-base;
+  }
+}
+
+@layer utilities {
+  .bg-site-noise {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(110, 84, 74, 0.04) 1px, transparent 0),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent);
+    background-size: 22px 22px, auto;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
